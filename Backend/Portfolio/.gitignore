@@ -1,0 +1,17 @@
+## --- Secrets & Environment Files ---
+.env
+
+
+
+## --- Python & Virtual Environment ---
+.venv/
+__pycache__/
+*.py[cod]
+
+## --- Django Local Database & Generated Files ---
+db.sqlite3
+media/
+
+## --- OS Files ---
+.DS_Store
+Thumbs.db

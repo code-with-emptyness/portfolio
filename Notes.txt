@@ -1,0 +1,20 @@
+@admin.register(SiteProfile)
+class SiteProfileAdmin(admin.ModelAdmin):
+    def has_add_permission(self, request):
+        return not SiteProfile.objects.exists()
+        ## SiteProfile.objects.exists() checks the DB and returns True/False:
+        ## - 0 rows in DB -> exists() is False -> not False = True  (Admin ALLOWS adding your 1st profile)
+        ## - 1 row in DB  -> exists() is True  -> not True  = False (Admin HIDES "+ Add" so you can't create a 2nd)
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+        ## Optional: prevents accidentally deleting your only SiteProfile record
+
+Why .exists() Instead of .count() == 0?
+SiteProfile.objects.exists() runs a lightweight SELECT 1 ... LIMIT 1 query and stops immediately as soon as it finds 1 row—making it faster and cleaner than counting every row in the table.
+Once your 1st SiteProfile is created, you simply click it in /admin/ to edit it whenever you want to update your bio, availability, or links!
+
+(Note: If you add @admin.register(SiteProfile) like above, remember to remove SiteProfile from admin.site.register([Skills, SiteProfile, Services, Dev_Process]) on line 38 so it isn't registered twice.
+
+way to filter
+featured_projects = Projects.objects.filter(is_featured=True)[:3]
