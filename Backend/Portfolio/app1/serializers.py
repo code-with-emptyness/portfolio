@@ -56,6 +56,8 @@ class ProjectListSerializer(serializers.ModelSerializer):
             "project_description",
             "project_image",
             "project_image_url",
+            "project_url",
+            "github_repo",
             "project_tags",
             "project_year",
             "project_technologies",

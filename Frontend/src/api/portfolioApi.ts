@@ -67,12 +67,18 @@ export interface ProcessStepData {
   desc: string;
 }
 
+export interface ContactProjectTypeOption {
+  value: string;
+  label: string;
+}
+
 export interface PortfolioOverviewData {
   profile: SiteProfileData | null;
   skills: Skill[];
   services: Service[];
   process: ProcessStepData[];
   featuredProjects: Project[];
+  contactProjectTypes: ContactProjectTypeOption[];
 }
 
 export const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api';
@@ -90,7 +96,12 @@ export function mapProject(raw: any): Project {
     problem: raw.problem || '',
     approach: raw.approach || '',
     features: Array.isArray(raw.features) ? raw.features : [],
-    technologies: Array.isArray(raw.project_technologies) ? raw.project_technologies : [],
+    technologies:
+      Array.isArray(raw.project_technologies) && raw.project_technologies.length > 0
+        ? raw.project_technologies
+        : Array.isArray(raw.project_tags)
+          ? raw.project_tags
+          : [],
     coverImage: raw.project_image || raw.project_image_url || '',
     images: Array.isArray(raw.screenshots)
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -147,6 +158,9 @@ export async function fetchPortfolioOverview(): Promise<PortfolioOverviewData> {
     process: Array.isArray(data.process) ? data.process.map(mapProcessStep) : [],
     featuredProjects: Array.isArray(data.featured_projects)
       ? data.featured_projects.map(mapProject)
+      : [],
+    contactProjectTypes: Array.isArray(data.contact_project_types)
+      ? data.contact_project_types
       : [],
   };
 }

@@ -6,7 +6,7 @@ import './NotFoundPage.css';
 
 export default function NotFoundPage({ profile }: { profile?: SiteProfileData | null }) {
   useEffect(() => {
-    document.title = `404 — Page Not Found · ${profile?.name || 'GOD GAMER'}`;
+    document.title = `404 — Page Not Found · ${profile?.name || 'Portfolio'}`;
   }, [profile?.name]);
 
   return (

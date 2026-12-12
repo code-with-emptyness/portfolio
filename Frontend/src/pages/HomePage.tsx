@@ -12,9 +12,9 @@ import type { PortfolioOverviewData } from '../api/portfolioApi';
 export default function HomePage({ overview }: { overview?: PortfolioOverviewData | null }) {
   useEffect(() => {
     if (overview?.profile) {
-      document.title = `${overview.profile.name} — ${overview.profile.role} · ${overview.profile.location}`;
-    } else {
-      document.title = 'GOD GAMER — Full-Stack Developer · Kanpur, India';
+      document.title = [overview.profile.name, overview.profile.role, overview.profile.location]
+        .filter(Boolean)
+        .join(' — ');
     }
   }, [overview?.profile]);
 

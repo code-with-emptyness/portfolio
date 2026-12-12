@@ -42,7 +42,7 @@ export default function ProjectDetailPage({ profile }: { profile?: SiteProfileDa
 
   useEffect(() => {
     if (!project) return;
-    document.title = `${project.title} — ${profile?.name || 'GOD GAMER'}`;
+    document.title = `${project.title} — ${profile?.name || 'Portfolio'}`;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [project, profile?.name]);
 

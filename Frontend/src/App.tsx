@@ -38,15 +38,15 @@ export default function App() {
 
   const profile = overview?.profile ?? null;
   const loaderSubtitle = profile
-    ? `${profile.role} · ${profile.location}`
-    : 'Full‑Stack Developer · Kanpur, India';
+    ? [profile.role, profile.location].filter(Boolean).join(' · ')
+    : '';
 
   return (
     <div className="portfolio-app">
       {/* Intro cinematic loader on initial entrance */}
       {!introFinished && (
         <IntroLoader
-          monogram={profile?.name_monogram || 'GG'}
+          monogram={profile?.name_monogram || ''}
           subtitle={loaderSubtitle}
           onComplete={() => setIntroFinished(true)}
         />
@@ -57,7 +57,7 @@ export default function App() {
         <IntroLoader
           key={location.pathname}
           quick
-          monogram={profile?.name_monogram || 'GG'}
+          monogram={profile?.name_monogram || ''}
           subtitle={loaderSubtitle}
           onComplete={() => setRouteTransitioning(false)}
         />
@@ -74,7 +74,15 @@ export default function App() {
         <Route path="/" element={<HomePage overview={overview} />} />
         <Route path="/projects" element={<ProjectsPage profile={profile} />} />
         <Route path="/projects/:slug" element={<ProjectDetailPage profile={profile} />} />
-        <Route path="/contact" element={<ContactPage profile={profile} />} />
+        <Route
+          path="/contact"
+          element={
+            <ContactPage
+              profile={profile}
+              projectTypes={overview?.contactProjectTypes}
+            />
+          }
+        />
         <Route path="*" element={<NotFoundPage profile={profile} />} />
       </Routes>
 

@@ -1,7 +1,11 @@
 import { useState, useEffect } from 'react';
 import { MessageCircle, Mail, Send, CheckCircle, AlertCircle } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '../components/ui/Icons';
-import { submitContact, type SiteProfileData } from '../api/portfolioApi';
+import {
+  submitContact,
+  type ContactProjectTypeOption,
+  type SiteProfileData,
+} from '../api/portfolioApi';
 import './ContactPage.css';
 
 interface FormState {
@@ -13,21 +17,31 @@ interface FormState {
 
 type SubmitStatus = 'idle' | 'loading' | 'success' | 'error';
 
-const PROJECT_TYPES = [
+const DEFAULT_PROJECT_TYPES: ContactProjectTypeOption[] = [
   { value: 'site', label: 'Web Development' },
+  { value: 'rag', label: 'RAG Pipeline' },
+  { value: 'Web App', label: 'Web App' },
   { value: 'full stack', label: 'Full-Stack Application' },
   { value: 'e-commerce', label: 'E-Commerce' },
-  { value: 'Web App', label: 'Web App' },
   { value: 'Website', label: 'Website Maintenance' },
-  { value: 'rag', label: 'RAG Pipeline' },
   { value: 'add-ons', label: 'Website Add-Ons' },
   { value: 'voice-bot', label: 'Voice Bot' },
   { value: 'other', label: 'Other' },
 ];
 
-export default function ContactPage({ profile }: { profile?: SiteProfileData | null }) {
+export default function ContactPage({
+  profile,
+  projectTypes,
+}: {
+  profile?: SiteProfileData | null;
+  projectTypes?: ContactProjectTypeOption[];
+}) {
+  const typeOptions =
+    projectTypes && projectTypes.length > 0 ? projectTypes : DEFAULT_PROJECT_TYPES;
   const contactEmail = profile?.dev_email || '';
-  const contactWhatsapp = profile?.dev_whatsapp_link || '';
+  const contactWhatsapp =
+    profile?.dev_whatsapp_link ||
+    (profile?.dev_whatsapp ? `https://wa.me/${profile.dev_whatsapp.replace(/[^\d]/g, '')}` : '');
   const contactGithub = profile?.dev_github_link || '';
   const contactLinkedin = profile?.dev_linkedin_link || '';
   const contactLocation = profile?.location || '';
@@ -35,7 +49,7 @@ export default function ContactPage({ profile }: { profile?: SiteProfileData | n
   const [form, setForm] = useState<FormState>({
     name: '',
     email: '',
-    projectType: PROJECT_TYPES[0].value,
+    projectType: typeOptions[0].value,
     message: '',
   });
   const [errors, setErrors] = useState<Partial<FormState>>({});
@@ -43,7 +57,7 @@ export default function ContactPage({ profile }: { profile?: SiteProfileData | n
   const [submitError, setSubmitError] = useState<string>('');
 
   useEffect(() => {
-    document.title = `Contact — ${profile?.name || 'GOD GAMER'}`;
+    document.title = `Contact — ${profile?.name || 'Portfolio'}`;
   }, [profile?.name]);
 
   const validate = (): boolean => {
@@ -81,7 +95,7 @@ export default function ContactPage({ profile }: { profile?: SiteProfileData | n
   };
 
   const handleReset = () => {
-    setForm({ name: '', email: '', projectType: PROJECT_TYPES[0].value, message: '' });
+    setForm({ name: '', email: '', projectType: typeOptions[0].value, message: '' });
     setErrors({});
     setSubmitError('');
     setStatus('idle');
@@ -163,7 +177,7 @@ export default function ContactPage({ profile }: { profile?: SiteProfileData | n
                     onChange={(e) => setForm({ ...form, projectType: e.target.value })}
                     className="form-input form-select"
                   >
-                    {PROJECT_TYPES.map((t) => (
+                    {typeOptions.map((t) => (
                       <option key={t.value} value={t.value}>{t.label}</option>
                     ))}
                   </select>
@@ -215,44 +229,54 @@ export default function ContactPage({ profile }: { profile?: SiteProfileData | n
             <div className="contact-info-card">
               <h3 className="contact-info-title font-heading">Other Ways to Reach Me</h3>
 
-              <a href={`mailto:${contactEmail}`} className="contact-method">
-                <div className="contact-method__icon"><Mail size={20} /></div>
-                <div>
-                  <span className="contact-method__label font-mono">Email</span>
-                  <span className="contact-method__val">{contactEmail}</span>
-                </div>
-              </a>
+              {contactEmail && (
+                <a href={`mailto:${contactEmail}`} className="contact-method">
+                  <div className="contact-method__icon"><Mail size={20} /></div>
+                  <div>
+                    <span className="contact-method__label font-mono">Email</span>
+                    <span className="contact-method__val">{contactEmail}</span>
+                  </div>
+                </a>
+              )}
 
-              <a href={contactWhatsapp} target="_blank" rel="noopener noreferrer" className="contact-method">
-                <div className="contact-method__icon"><MessageCircle size={20} /></div>
-                <div>
-                  <span className="contact-method__label font-mono">WhatsApp</span>
-                  <span className="contact-method__val">Send a message</span>
-                </div>
-              </a>
+              {contactWhatsapp && (
+                <a href={contactWhatsapp} target="_blank" rel="noopener noreferrer" className="contact-method">
+                  <div className="contact-method__icon"><MessageCircle size={20} /></div>
+                  <div>
+                    <span className="contact-method__label font-mono">WhatsApp</span>
+                    <span className="contact-method__val">{profile?.dev_whatsapp || 'Send a message'}</span>
+                  </div>
+                </a>
+              )}
 
-              <a href={contactGithub} target="_blank" rel="noopener noreferrer" className="contact-method">
-                <div className="contact-method__icon"><GithubIcon size={20} /></div>
-                <div>
-                  <span className="contact-method__label font-mono">GitHub</span>
-                  <span className="contact-method__val">View my repositories</span>
-                </div>
-              </a>
+              {contactGithub && (
+                <a href={contactGithub} target="_blank" rel="noopener noreferrer" className="contact-method">
+                  <div className="contact-method__icon"><GithubIcon size={20} /></div>
+                  <div>
+                    <span className="contact-method__label font-mono">GitHub</span>
+                    <span className="contact-method__val">View my repositories</span>
+                  </div>
+                </a>
+              )}
 
-              <a href={contactLinkedin} target="_blank" rel="noopener noreferrer" className="contact-method">
-                <div className="contact-method__icon"><LinkedinIcon size={20} /></div>
-                <div>
-                  <span className="contact-method__label font-mono">LinkedIn</span>
-                  <span className="contact-method__val">Connect with me</span>
-                </div>
-              </a>
+              {contactLinkedin && (
+                <a href={contactLinkedin} target="_blank" rel="noopener noreferrer" className="contact-method">
+                  <div className="contact-method__icon"><LinkedinIcon size={20} /></div>
+                  <div>
+                    <span className="contact-method__label font-mono">LinkedIn</span>
+                    <span className="contact-method__val">Connect with me</span>
+                  </div>
+                </a>
+              )}
             </div>
 
-            <div className="contact-location-card">
-              <span className="contact-location-label font-mono">Based in</span>
-              <p className="contact-location-name font-heading">{contactLocation}</p>
-              <p className="contact-location-note font-mono">Available for remote work worldwide</p>
-            </div>
+            {contactLocation && (
+              <div className="contact-location-card">
+                <span className="contact-location-label font-mono">Based in</span>
+                <p className="contact-location-name font-heading">{contactLocation}</p>
+                <p className="contact-location-note font-mono">Available for remote work worldwide</p>
+              </div>
+            )}
 
             <div className="contact-availability-card">
               <div className="contact-avail-dot" />
@@ -261,7 +285,7 @@ export default function ContactPage({ profile }: { profile?: SiteProfileData | n
                   {profile?.is_available === false ? 'Currently booked' : 'Currently available'}
                 </span>
                 <p className="contact-avail-text">
-                  {profile?.availibility || 'Open to freelance projects and collaborations'}
+                  {profile?.availibility || ''}
                 </p>
               </div>
             </div>

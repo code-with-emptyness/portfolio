@@ -20,7 +20,7 @@ export default function Footer({ profile }: { profile?: SiteProfileData | null }
         <div className="footer__top">
           <div className="footer__brand">
             <Link to="/" className="footer__logo">
-              <span>{monogram}</span><span className="footer__slash">/</span>
+              <span>{monogram}</span>{monogram && <span className="footer__slash">/</span>}
             </Link>
             <p className="footer__tagline font-mono">{shortTagline}</p>
           </div>
@@ -42,10 +42,12 @@ export default function Footer({ profile }: { profile?: SiteProfileData | null }
                 <LinkedinIcon size={18} />
               </a>
             )}
-            <a href={`mailto:${email}`} className="footer__social footer__social--email" aria-label="Email">
-              <ArrowUpRight size={18} />
-              <span>Email</span>
-            </a>
+            {email && (
+              <a href={`mailto:${email}`} className="footer__social footer__social--email" aria-label="Email">
+                <ArrowUpRight size={18} />
+                <span>Email</span>
+              </a>
+            )}
           </div>
         </div>
 

@@ -16,9 +16,7 @@ from .serializers import (
 
 class PortfolioOverviewView(APIView):
     def get(self, request):
-        profile = SiteProfile.objects.first()
-        serializer = SiteProfileSerializer(profile)
-        
+        profile = SiteProfile.objects.order_by("id").first()
         featured_projects = Projects.objects.filter(is_featured=True)[:3]
         return Response({
             "profile": SiteProfileSerializer(profile, context={"request": request}).data if profile else None,
@@ -27,6 +25,9 @@ class PortfolioOverviewView(APIView):
             "services": ServicesSerializer(Services.objects.all(), many=True).data,
             "process": DevProcessSerializer(Dev_Process.objects.all(), many=True).data,
             "featured_projects": ProjectListSerializer(featured_projects, many=True, context={"request": request}).data,
+            "contact_project_types": [
+                {"value": value, "label": label} for value, label in Contact.project_type_Choice
+            ],
         }, status=status.HTTP_200_OK)
 
 

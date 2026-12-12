@@ -47,16 +47,19 @@ export default function Hero({ profile }: { profile?: SiteProfileData | null }) 
         {/* Left column */}
         <div className="hero__content">
           {/* Badge */}
-          <div className={`hero__badge font-mono ${mounted ? 'hero__badge--visible' : ''}`}>
-            {profile?.is_available !== false && <span className="hero__badge-dot" aria-hidden="true" />}
-            <MapPin size={12} />
-            <span>{profile?.availibility || 'Available for new projects · Kanpur, India'}</span>
-          </div>
+          {profile?.availibility && (
+            <div className={`hero__badge font-mono ${mounted ? 'hero__badge--visible' : ''}`}>
+              {profile.is_available !== false && <span className="hero__badge-dot" aria-hidden="true" />}
+              <MapPin size={12} />
+              <span>{profile.availibility}</span>
+            </div>
+          )}
 
           {/* Main Headline */}
           <h1 className={`hero__headline font-heading ${mounted ? 'hero__headline--visible' : ''}`}>
             {(() => {
-              const raw = (profile?.tagline || 'BUILDING DIGITAL EXPERIENCES.').trim();
+              const raw = (profile?.tagline || '').trim();
+              if (!raw) return null;
               const hasDot = raw.endsWith('.');
               const clean = hasDot ? raw.slice(0, -1) : raw;
               const words = clean.split(/\s+/);
@@ -84,12 +87,7 @@ export default function Hero({ profile }: { profile?: SiteProfileData | null }) 
 
           {/* Subline */}
           <p className={`hero__subline ${mounted ? 'hero__subline--visible' : ''}`}>
-            {profile?.bio || (
-              <>
-                I design and develop modern websites and powerful web applications,
-                combining creativity with technology. Based in Kanpur — available worldwide.
-              </>
-            )}
+            {profile?.bio || ''}
           </p>
 
           {/* CTAs */}
@@ -105,11 +103,13 @@ export default function Hero({ profile }: { profile?: SiteProfileData | null }) 
 
           {/* Developer meta */}
           <div className={`hero__meta font-mono ${mounted ? 'hero__meta--visible' : ''}`}>
-            <span className="hero__meta-item">
-              {profile?.technologies?.length ? profile.technologies.join(' · ') : 'React · Node.js · TypeScript'}
-            </span>
-            <span className="hero__meta-sep" aria-hidden="true">·</span>
-            <span className="hero__meta-item">{profile?.role || 'Full-Stack Developer'}</span>
+            {profile?.technologies?.length ? (
+              <span className="hero__meta-item">{profile.technologies.join(' · ')}</span>
+            ) : null}
+            {profile?.technologies?.length && profile?.role ? (
+              <span className="hero__meta-sep" aria-hidden="true">·</span>
+            ) : null}
+            {profile?.role ? <span className="hero__meta-item">{profile.role}</span> : null}
           </div>
         </div>
 

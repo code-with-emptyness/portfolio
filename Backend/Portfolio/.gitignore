@@ -1,5 +1,7 @@
 ## --- Secrets & Environment Files ---
 .env
+.md
+Notes.txt
 
 
 
@@ -7,6 +9,9 @@
 .venv/
 __pycache__/
 *.py[cod]
+stuff/
+
+
 
 ## --- Django Local Database & Generated Files ---
 db.sqlite3

@@ -58,9 +58,19 @@ export default function Navbar({ profile }: { profile?: SiteProfileData | null }
       >
         <div className="navbar__inner container">
           {/* Brand */}
-          <Link to="/" className="navbar__brand" aria-label={`${profile?.name || 'GOD GAMER'} Home`}>
-            <span className="navbar__brand-gg">{profile?.name_monogram || 'GG'}</span>
-            <span className="navbar__brand-slash">/</span>
+          <Link to="/" className="navbar__brand" aria-label={`${profile?.name || 'Portfolio'} Home`}>
+            {profile?.logo ? (
+              <img
+                src={profile.logo}
+                alt={profile.name || 'Logo'}
+                style={{ height: '28px', width: 'auto', objectFit: 'contain' }}
+              />
+            ) : (
+              <>
+                <span className="navbar__brand-gg">{profile?.name_monogram || ''}</span>
+                {profile?.name_monogram && <span className="navbar__brand-slash">/</span>}
+              </>
+            )}
           </Link>
 
           {/* Desktop Nav */}
@@ -137,7 +147,7 @@ export default function Navbar({ profile }: { profile?: SiteProfileData | null }
           <Link to="/contact" className="mobile-menu__cta" onClick={() => setMenuOpen(false)}>
             Let's Talk <ArrowUpRight size={18} />
           </Link>
-          <p className="mobile-menu__loc font-mono">{profile?.location || 'Kanpur, India'}</p>
+          <p className="mobile-menu__loc font-mono">{profile?.location || ''}</p>
         </div>
       </div>
     </>

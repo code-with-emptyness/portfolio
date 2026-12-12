@@ -23,7 +23,10 @@ export default function About({ profile }: { profile?: SiteProfileData | null })
     );
     els.forEach((el) => obs.observe(el));
     return () => obs.disconnect();
-  }, []);
+  }, [profile]);
+
+  const stats = Array.isArray(profile?.about_stats) ? profile.about_stats : [];
+  const pills = Array.isArray(profile?.about_pills) ? profile.about_pills : [];
 
   return (
     <section id="about" className="about-section" ref={sectionRef}>
@@ -43,21 +46,25 @@ export default function About({ profile }: { profile?: SiteProfileData | null })
                 <div className="about-portrait__placeholder">
                   <Code2 size={48} color="var(--lime)" />
                   <span className="font-mono" style={{ fontSize: '0.75rem', color: 'var(--muted)', marginTop: '0.75rem' }}>
-                    Add your portrait here
+                    {profile?.name || ''}
                   </span>
                 </div>
               )}
               <div className="about-portrait__border" />
             </div>
             {/* Floating stat cards */}
-            <div className="about-stat about-stat--1">
-              <span className="about-stat__num font-heading">{profile?.about_stats?.[0]?.value || '∞'}</span>
-              <span className="about-stat__label font-mono">{profile?.about_stats?.[0]?.label || 'Projects'}</span>
-            </div>
-            <div className="about-stat about-stat--2">
-              <span className="about-stat__num font-heading">{profile?.about_stats?.[1]?.value || '20+'}</span>
-              <span className="about-stat__label font-mono">{profile?.about_stats?.[1]?.label || 'Technologies'}</span>
-            </div>
+            {stats[0] && (
+              <div className="about-stat about-stat--1">
+                <span className="about-stat__num font-heading">{stats[0].value}</span>
+                <span className="about-stat__label font-mono">{stats[0].label}</span>
+              </div>
+            )}
+            {stats[1] && (
+              <div className="about-stat about-stat--2">
+                <span className="about-stat__num font-heading">{stats[1].value}</span>
+                <span className="about-stat__label font-mono">{stats[1].label}</span>
+              </div>
+            )}
           </div>
 
           {/* Right: Content */}
@@ -65,55 +72,39 @@ export default function About({ profile }: { profile?: SiteProfileData | null })
             <div className="about-reveal">
               <span className="about-label font-mono">/ ABOUT ME</span>
               <h2 className="about-heading font-heading">
-                {profile?.about_title ? (
-                  profile.about_title
-                ) : (
-                  <>
-                    The Developer<br />
-                    Behind the <span className="about-heading-lime">Code.</span>
-                  </>
-                )}
+                {profile?.about_title || ''}
               </h2>
             </div>
 
-            {profile?.about_description ? (
-              profile.about_description
-                .split(/\r?\n\r?\n/)
-                .filter(Boolean)
-                .map((para, idx) => (
-                  <p key={idx} className="about-text about-reveal">
-                    {para}
-                  </p>
-                ))
-            ) : (
-              <>
-                <p className="about-text about-reveal">
-                  I'm an independent full-stack developer based in Kanpur, India. I combine a passion for creative design with engineering depth to build digital products that are both visually compelling and technically robust.
-                </p>
+            {profile?.about_description
+              ? profile.about_description
+                  .split(/\r?\n\r?\n/)
+                  .filter(Boolean)
+                  .map((para, idx) => (
+                    <p key={idx} className="about-text about-reveal">
+                      {para}
+                    </p>
+                  ))
+              : null}
 
-                <p className="about-text about-reveal">
-                  My work spans across the entire development stack — from crafting responsive, animated user interfaces to architecting backend systems and APIs. I approach every project as a craft, paying close attention to performance, accessibility and the small details that elevate an ordinary website into a memorable experience.
+            {profile?.about_quote && (
+              <div className="about-philosophy about-reveal">
+                <div className="about-philosophy__icon">
+                  <Code2 size={20} color="var(--lime)" />
+                </div>
+                <p className="about-philosophy__text font-mono">
+                  "{profile.about_quote}"
                 </p>
-              </>
+              </div>
             )}
 
-            <div className="about-philosophy about-reveal">
-              <div className="about-philosophy__icon">
-                <Code2 size={20} color="var(--lime)" />
+            {pills.length > 0 && (
+              <div className="about-tags about-reveal">
+                {pills.map((t) => (
+                  <span key={t} className="about-tag font-mono">{t}</span>
+                ))}
               </div>
-              <p className="about-philosophy__text font-mono">
-                "{profile?.about_quote || 'Good code is invisible. Great design is unforgettable. The best work is both.'}"
-              </p>
-            </div>
-
-            <div className="about-tags about-reveal">
-              {(profile?.about_pills?.length
-                ? profile.about_pills
-                : ['Creative Problem Solver', 'Full-Stack Thinker', 'Design Enthusiast', 'Kanpur, India']
-              ).map((t) => (
-                <span key={t} className="about-tag font-mono">{t}</span>
-              ))}
-            </div>
+            )}
 
             <Link to="/contact" className="about-cta about-reveal">
               Let's Work Together

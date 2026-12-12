@@ -11,8 +11,8 @@ interface IntroLoaderProps {
 export default function IntroLoader({
   onComplete,
   quick = false,
-  monogram = 'GG',
-  subtitle = 'Full‑Stack Developer · Kanpur, India',
+  monogram = '',
+  subtitle = '',
 }: IntroLoaderProps) {
   const [phase, setPhase] = useState(0);
   const timeoutRefs = useRef<number[]>([]);

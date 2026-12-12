@@ -94,6 +94,7 @@ DATABASES = {
         ssl_require=bool(os.environ.get('DATABASE_URL')),
     )
 }
+DATABASES['default']['CONN_HEALTH_CHECKS'] = True
 
 
 # Password validation

@@ -1,13 +1,9 @@
 import type { Skill } from '../../api/portfolioApi';
 import './Marquee.css';
 
-const FALLBACK_ITEMS = [
-  'React.js', 'Next.js', 'JavaScript', 'TypeScript',
-  'Node.js', 'Flask', 'Python', 'MongoDB', 'Three.js', 'GSAP', 'Figma',
-];
-
 export default function Marquee({ skills }: { skills?: Skill[] }) {
-  const items = skills && skills.length > 0 ? skills.map((s) => s.name) : FALLBACK_ITEMS;
+  const items = (skills ?? []).map((s) => s.name);
+  if (items.length === 0) return null;
   const repeat = [...items, ...items];
 
   return (
